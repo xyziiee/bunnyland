@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b5euskmijujko"]
+
+[ext_resource type="Script" uid="uid://c60iky6podjhp" path="res://scripts/collectable.gd" id="1_un20x"]
+[ext_resource type="Texture2D" uid="uid://dwvcqscalbvcb" path="res://World/Assets/props/Star/star.png" id="2_un20x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4v1pg"]
+atlas = ExtResource("2_un20x")
+region = Rect2(0, 0, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_te2od"]
+atlas = ExtResource("2_un20x")
+region = Rect2(13, 0, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tp3h4"]
+atlas = ExtResource("2_un20x")
+region = Rect2(26, 0, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63kyv"]
+atlas = ExtResource("2_un20x")
+region = Rect2(39, 0, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oedjf"]
+atlas = ExtResource("2_un20x")
+region = Rect2(52, 0, 13, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wufoi"]
+atlas = ExtResource("2_un20x")
+region = Rect2(65, 0, 13, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bfov7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4v1pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_te2od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tp3h4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63kyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oedjf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wufoi")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i70yo"]
+radius = 27.073973
+
+[node name="collectable" type="Area2D" unique_id=1946414961]
+script = ExtResource("1_un20x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1398037357]
+texture_filter = 1
+position = Vector2(2, 2)
+scale = Vector2(3.125, 2.53125)
+sprite_frames = SubResource("SpriteFrames_bfov7")
+autoplay = "default"
+frame_progress = 0.8546498
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1971456792]
+position = Vector2(1, 2)
+shape = SubResource("CircleShape2D_i70yo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://d2fitgh45suci"]
+
+[ext_resource type="Script" uid="uid://bw8gh6011ctj5" path="res://scripts/bee.gd" id="1_jiowd"]
+[ext_resource type="Texture2D" uid="uid://dse8reu3d6edd" path="res://assets/Free/Other/Enemies/Bee/bee.png" id="1_wltir"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jiowd"]
+atlas = ExtResource("1_wltir")
+region = Rect2(0, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2x7xp"]
+atlas = ExtResource("1_wltir")
+region = Rect2(37, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80516"]
+atlas = ExtResource("1_wltir")
+region = Rect2(74, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqaj3"]
+atlas = ExtResource("1_wltir")
+region = Rect2(111, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y03ms"]
+atlas = ExtResource("1_wltir")
+region = Rect2(148, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkoub"]
+atlas = ExtResource("1_wltir")
+region = Rect2(185, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uugg"]
+atlas = ExtResource("1_wltir")
+region = Rect2(222, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bayp2"]
+atlas = ExtResource("1_wltir")
+region = Rect2(259, 0, 37, 39)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4lfy0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jiowd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2x7xp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80516")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqaj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y03ms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkoub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uugg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bayp2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v5qog"]
+size = Vector2(64, 67)
+
+[sub_resource type="GDScript" id="GDScript_v5qog"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8d8k"]
+size = Vector2(79, 73)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=390334978]
+script = ExtResource("1_jiowd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1282992496]
+texture_filter = 1
+position = Vector2(30.749998, 25.75)
+scale = Vector2(2.6621618, 2.3205128)
+sprite_frames = SubResource("SpriteFrames_4lfy0")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=113357985]
+position = Vector2(28, 24.5)
+shape = SubResource("RectangleShape2D_v5qog")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=205695272]
+script = SubResource("GDScript_v5qog")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=221869621]
+position = Vector2(28.5, 23.5)
+shape = SubResource("RectangleShape2D_q8d8k")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://d34oah8j1yncs"]
+
+[ext_resource type="Texture2D" uid="uid://b8kkmavp1cuhw" path="res://World/Assets/background.png" id="1_f0j1r"]
+[ext_resource type="Script" uid="uid://dnwty4q3h8ogr" path="res://scripts/main_menu.gd" id="1_qqwyt"]
+[ext_resource type="Texture2D" uid="uid://f1ww7yd5s7kx" path="res://World/Assets/middleground.png" id="2_qqwyt"]
+[ext_resource type="Texture2D" uid="uid://iyoa0csmweqm" path="res://assets/Free/bunnylandlogo.png" id="3_iv0vr"]
+[ext_resource type="AudioStream" uid="uid://d3r51omyx66bq" path="res://Music/happywalking.ogg" id="5_iv0vr"]
+
+[node name="MainMenu" type="Node" unique_id=104991135]
+script = ExtResource("1_qqwyt")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=935976631]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_f0j1r")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=311914705]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -60.0
+offset_right = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qqwyt")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1733916306]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.0
+offset_top = -300.0
+offset_right = 387.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_iv0vr")
+stretch_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=722613450]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -141.5
+offset_top = 26.5
+offset_right = 141.5
+offset_bottom = 99.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "START"
+
+[node name="Button2" type="Button" parent="." unique_id=1997115233]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -143.0
+offset_top = 103.0
+offset_right = 141.0
+offset_bottom = 176.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 35
+text = "EXIT"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=388356271]
+stream = ExtResource("5_iv0vr")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
